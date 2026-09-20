@@ -73,6 +73,7 @@ body:has(.site-v2) {
   padding: 0;
   cursor: pointer;
   text-transform: none;
+  text-decoration: none;
   transition: color 0.36s cubic-bezier(0.16, 1, 0.3, 1);
   -webkit-tap-highlight-color: transparent;
 }

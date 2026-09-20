@@ -950,5 +950,9 @@
   "Some distances aren't about the miles. They're about the decision behind them, made on instinct rather than calculation, where the act of taking action proves what planning never could: that feeling can be trusted as much as logic.",
   "Ok let's push these changes.",
   "Wait why did you shorten the dead ends one to one sentence? I wanted the sentence about something meaningful to remain as well.",
-  "Push that change."
+  "Push that change.",
+  "i need to hide the design tab from public view. I only want the top nav to consustent of ny name, music, and ocntact. remove the resume link from public view too",
+  "i want to see in dev server",
+  "does the contact button open my email?",
+  "okay push changes live to vercel"
 ]

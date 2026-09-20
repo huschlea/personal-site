@@ -41,6 +41,10 @@ const GIG_POSTERS = [
 
 const CLIENT_PORTAL_PASSWORD = "portal";
 
+// Hidden from public view, not deleted. Flip to true to bring back the Design
+// and Observations tabs and the Resume link. Routes still resolve by direct URL.
+const SHOW_HIDDEN_NAV = false;
+
 function UpRightArrow() {
   return (
     <svg
@@ -246,26 +250,31 @@ export default function Site({ changelog, initialTab = "home" }: { changelog: st
         >
           Alden Huschle
         </button>
-        <button
-          className={`v2-tab ${tab === "design" ? "v2-tab-active" : ""}`}
-          onClick={() => setTab("design")}
-        >
-          Design
-        </button>
+        {SHOW_HIDDEN_NAV && (
+          <button
+            className={`v2-tab ${tab === "design" ? "v2-tab-active" : ""}`}
+            onClick={() => setTab("design")}
+          >
+            Design
+          </button>
+        )}
         <button
           className={`v2-tab ${tab === "music" ? "v2-tab-active" : ""}`}
           onClick={() => setTab("music")}
         >
           Music
         </button>
-        <span className="v2-tab-group">
-          <button
-            className={`v2-tab ${tab === "observations" ? "v2-tab-active" : ""}`}
-            onClick={() => setTab("observations")}
-          >
-            Observations
-          </button>
-        </span>
+        {SHOW_HIDDEN_NAV && (
+          <span className="v2-tab-group">
+            <button
+              className={`v2-tab ${tab === "observations" ? "v2-tab-active" : ""}`}
+              onClick={() => setTab("observations")}
+            >
+              Observations
+            </button>
+          </span>
+        )}
+        <a className="v2-tab" href="mailto:alden@aldenhuschle.com">Contact</a>
       </nav>
 
       {/* ─── HOME ─── */}
@@ -279,17 +288,19 @@ export default function Site({ changelog, initialTab = "home" }: { changelog: st
             </picture>
           </div>
 
-          <div className="v2-footer-links">
-            <a
-              href="/alden-huschle-resume-june-2026.pdf"
-              target="_blank"
-              rel="noopener"
-            >
-              Resume
-            </a>
-            <span className="v2-footer-sep"> / </span>
-            <a href="mailto:alden@aldenhuschle.com">Contact</a>
-          </div>
+          {SHOW_HIDDEN_NAV && (
+            <div className="v2-footer-links">
+              <a
+                href="/alden-huschle-resume-june-2026.pdf"
+                target="_blank"
+                rel="noopener"
+              >
+                Resume
+              </a>
+              <span className="v2-footer-sep"> / </span>
+              <a href="mailto:alden@aldenhuschle.com">Contact</a>
+            </div>
+          )}
         </section>
       )}
 
