@@ -1,10 +1,9 @@
 "use client";
 
-import { type FormEvent, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ResponseJournalSandbox } from "../components/ResponseJournalSandbox";
 import { HumanAgentSandbox } from "../components/HumanAgentSandbox";
 import { DixonScheduleSandbox } from "../components/DixonScheduleSandbox";
-import { ClientPortalPanel } from "../components/ClientPortalPanel";
 // Single source for the essays: rendered here, and compiled into the
 // design-system chat corpus by scripts/build-design-system-corpus.mjs.
 import observations from "../content/observations.json";
@@ -13,7 +12,7 @@ import observations from "../content/observations.json";
 // React's "useLayoutEffect does nothing on the server" warning.
 const useIsoLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
-export type Tab = "home" | "design" | "music" | "observations" | "changelog" | "portal";
+export type Tab = "home" | "design" | "music" | "observations" | "changelog";
 
 const PATH_TO_TAB: Record<string, Tab> = {
   "": "home",
@@ -24,8 +23,6 @@ const PATH_TO_TAB: Record<string, Tab> = {
   "observations": "observations",
   "changelog": "changelog",
   "promptlog": "changelog",
-  "portal": "portal",
-  "client-portal": "portal",
 };
 
 const GIG_POSTERS = [
@@ -39,7 +36,6 @@ const GIG_POSTERS = [
   { name: "shoecraft", alt: "Fine Arts Shoecraft gig poster", width: 1740, height: 2174, large: "1740" },
 ] as const;
 
-const CLIENT_PORTAL_PASSWORD = "portal";
 
 // Hidden from public view, not deleted. Flip to true to bring back the Design
 // and Observations tabs and the Resume link. Routes still resolve by direct URL.
@@ -67,76 +63,26 @@ function UpRightArrow() {
 export default function Site({ changelog, initialTab = "home" }: { changelog: string[]; initialTab?: Tab }) {
   const [tab, setTab] = useState<Tab>(initialTab);
   const [houseHintHidden, setHouseHintHidden] = useState(false);
-  const [portalUnlocked, setPortalUnlocked] = useState(false);
-  const [portalGateOpen, setPortalGateOpen] = useState(initialTab === "portal");
-  const [portalPassword, setPortalPassword] = useState("");
-  const [portalPasswordError, setPortalPasswordError] = useState<string | null>(null);
   const mountedRef = useRef(false);
   const houseStripRef = useRef<HTMLDivElement>(null);
-
-  const openPortalGate = () => {
-    setPortalPassword("");
-    setPortalPasswordError(null);
-    setPortalGateOpen(true);
-  };
-
-  const closePortalGate = () => {
-    setPortalGateOpen(false);
-    setPortalPassword("");
-    setPortalPasswordError(null);
-    if (!portalUnlocked && tab === "portal") setTab("home");
-  };
-
-  const submitPortalPassword = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    if (portalPassword.trim() !== CLIENT_PORTAL_PASSWORD) {
-      setPortalPasswordError("That password does not look right.");
-      return;
-    }
-
-    setPortalUnlocked(true);
-    setPortalGateOpen(false);
-    setPortalPassword("");
-    setPortalPasswordError(null);
-    setTab("portal");
-  };
-
-  const requestPortalAccess = () => {
-    if (portalUnlocked) {
-      setTab("portal");
-      return;
-    }
-    openPortalGate();
-  };
 
   // Path-based tab routing (with legacy hash fallback)
   useEffect(() => {
     const hash = window.location.hash.slice(1).toLowerCase();
     if (hash && PATH_TO_TAB[hash]) {
       const target = PATH_TO_TAB[hash];
-      if (target === "portal" && !portalUnlocked) {
-        setTab(target);
-        setPortalGateOpen(true);
-        history.replaceState(null, "", "/portal");
-      } else {
-        setTab(target);
-        history.replaceState(null, "", target === "home" ? "/" : `/${target}`);
-      }
+      setTab(target);
+      history.replaceState(null, "", target === "home" ? "/" : `/${target}`);
     }
     const readPath = () => {
       const segment = window.location.pathname.toLowerCase().replace(/^\/+|\/+$/g, "");
       const next = PATH_TO_TAB[segment];
       if (!next) return;
-      if (next === "portal" && !portalUnlocked) {
-        setTab(next);
-        setPortalGateOpen(true);
-        return;
-      }
       setTab(next);
     };
     window.addEventListener("popstate", readPath);
     return () => window.removeEventListener("popstate", readPath);
-  }, [portalUnlocked]);
+  }, []);
 
   useEffect(() => {
     if (!mountedRef.current) {
@@ -406,80 +352,6 @@ export default function Site({ changelog, initialTab = "home" }: { changelog: st
             </div>
           </div>
         </section>
-      )}
-
-      {/* ─── CLIENT PORTAL ─── */}
-      {tab === "portal" && portalUnlocked && <ClientPortalPanel />}
-
-      {portalGateOpen && (
-        <div className="v2-password-backdrop" role="presentation" onClick={closePortalGate}>
-          <form
-            aria-labelledby="v2-password-title"
-            aria-modal="true"
-            className="v2-password-modal"
-            onClick={(event) => event.stopPropagation()}
-            onSubmit={submitPortalPassword}
-            role="dialog"
-          >
-            <h2 id="v2-password-title">Sign In</h2>
-            <div className="v2-password-label">
-              <label htmlFor="v2-portal-email">Email</label>
-              <input id="v2-portal-email" autoFocus autoComplete="email" inputMode="email" type="email" />
-            </div>
-            <div className="v2-password-label">
-              <div className="v2-password-label-row">
-                <label htmlFor="v2-portal-password">Password</label>
-                <a href="mailto:alden@aldenhuschle.com">Forgot your password?</a>
-              </div>
-              <input
-                autoComplete="current-password"
-                id="v2-portal-password"
-                type="password"
-                value={portalPassword}
-                onChange={(event) => {
-                  setPortalPassword(event.target.value);
-                  setPortalPasswordError(null);
-                }}
-              />
-            </div>
-            {portalPasswordError && <p className="v2-password-error">{portalPasswordError}</p>}
-            <label className="v2-password-remember">
-              <input defaultChecked type="checkbox" />
-              <span>Remember me on this device</span>
-            </label>
-            <div className="v2-password-actions">
-              <button className="v2-password-primary" type="submit">
-                Sign in
-              </button>
-            </div>
-            <div className="v2-password-divider">
-              <span>OR</span>
-            </div>
-            <div className="v2-password-providers" aria-label="Client sign-in options">
-              <button className="v2-password-provider" type="button">
-                <svg className="v2-password-provider-icon" viewBox="0 0 18 18" aria-hidden="true">
-                  <path fill="#4285F4" d="M17.64 9.205c0-.638-.057-1.252-.164-1.841H9v3.481h4.844a4.14 4.14 0 0 1-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.874 2.684-6.615Z" />
-                  <path fill="#34A853" d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.258c-.806.54-1.837.859-3.048.859-2.344 0-4.328-1.583-5.036-3.711H.957v2.332A9 9 0 0 0 9 18Z" />
-                  <path fill="#FBBC05" d="M3.964 10.71A5.41 5.41 0 0 1 3.682 9c0-.593.102-1.17.282-1.71V4.958H.957A9 9 0 0 0 0 9c0 1.452.348 2.827.957 4.042l3.007-2.332Z" />
-                  <path fill="#EA4335" d="M9 3.58c1.322 0 2.508.455 3.44 1.347l2.022-2.022C13.463 1.475 11.43 0 9 0A9 9 0 0 0 .957 4.958L3.964 7.29C4.672 5.163 6.656 3.58 9 3.58Z" />
-                </svg>
-                <span>Sign in with Google</span>
-              </button>
-              <button className="v2-password-provider" type="button">
-                <svg className="v2-password-provider-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" aria-hidden="true">
-                  <circle cx="9" cy="9" r="3" />
-                  <path d="M11.5 11.5 21 21" />
-                  <path d="m16 16 2.2-2.2" />
-                  <path d="m19 19 2-2" />
-                </svg>
-                <span>Sign in with passkey</span>
-              </button>
-            </div>
-            <p className="v2-password-contact">
-              Not a client yet? <a href="mailto:alden@aldenhuschle.com">Contact me.</a>
-            </p>
-          </form>
-        </div>
       )}
 
       {/* ─── MUSIC ─── */}

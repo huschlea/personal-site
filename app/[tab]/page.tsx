@@ -9,8 +9,6 @@ const TAB_PATHS: Record<string, Tab> = {
   observations: "observations",
   changelog: "changelog",
   promptlog: "changelog",
-  portal: "portal",
-  "client-portal": "portal",
 };
 
 export function generateStaticParams() {
