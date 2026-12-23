@@ -32,3 +32,6 @@ dist/
 
 # specimen exploration, not part of the site
 public/_specimens/
+
+# the prompt log is private and lives outside this repo
+content/changelog.json

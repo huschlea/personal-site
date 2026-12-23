@@ -1,14 +1,11 @@
 import { notFound, redirect } from "next/navigation";
 import Site, { type Tab } from "../Site";
-import changelog from "../../content/changelog.json";
 import "../v2.css";
 
 const TAB_PATHS: Record<string, Tab> = {
   design: "design",
   music: "music",
   observations: "observations",
-  changelog: "changelog",
-  promptlog: "changelog",
 };
 
 export function generateStaticParams() {
@@ -21,5 +18,5 @@ export default async function Page({ params }: { params: Promise<{ tab: string }
   if (normalizedTab === "work") redirect("/design");
   const initialTab = TAB_PATHS[normalizedTab];
   if (!initialTab) notFound();
-  return <Site changelog={changelog} initialTab={initialTab} />;
+  return <Site initialTab={initialTab} />;
 }

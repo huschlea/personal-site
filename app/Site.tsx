@@ -12,7 +12,7 @@ import observations from "../content/observations.json";
 // React's "useLayoutEffect does nothing on the server" warning.
 const useIsoLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
-export type Tab = "home" | "design" | "music" | "observations" | "changelog";
+export type Tab = "home" | "design" | "music" | "observations";
 
 const PATH_TO_TAB: Record<string, Tab> = {
   "": "home",
@@ -21,8 +21,6 @@ const PATH_TO_TAB: Record<string, Tab> = {
   "work": "design",
   "music": "music",
   "observations": "observations",
-  "changelog": "changelog",
-  "promptlog": "changelog",
 };
 
 const GIG_POSTERS = [
@@ -60,7 +58,7 @@ function UpRightArrow() {
   );
 }
 
-export default function Site({ changelog, initialTab = "home" }: { changelog: string[]; initialTab?: Tab }) {
+export default function Site({ initialTab = "home" }: { initialTab?: Tab }) {
   const [tab, setTab] = useState<Tab>(initialTab);
   const [houseHintHidden, setHouseHintHidden] = useState(false);
   const mountedRef = useRef(false);
@@ -422,17 +420,6 @@ export default function Site({ changelog, initialTab = "home" }: { changelog: st
               <p className="v2-section-body">{w.body}</p>
             </div>
           ))}
-        </section>
-      )}
-
-      {/* ─── CHANGELOG ─── */}
-      {tab === "changelog" && (
-        <section className="v2-panel v2-panel-changelog">
-          <ol className="v2-changelog" style={{ counterReset: `v2log ${changelog.length + 1}` }}>
-            {[...changelog].reverse().map((entry, i) => (
-              <li key={i} className="v2-changelog-entry"><p>{entry}</p></li>
-            ))}
-          </ol>
         </section>
       )}
     </div>

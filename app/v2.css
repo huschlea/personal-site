@@ -55,7 +55,6 @@ body:has(.site-v2) {
   margin-right: 0.475rem;
 }
 
-/* Keep Observations + Changelog on the same row so Changelog never orphans. */
 .site-v2 .v2-tab-group {
   display: inline-flex;
   align-items: baseline;
@@ -870,52 +869,6 @@ body:has(.site-v2) {
   font-family: var(--v2-sans);
   font-size: 0.82rem;
   color: var(--v2-faded);
-}
-
-/* ─── promptlog ─── */
-
-.site-v2 .v2-changelog-meta {
-  font-family: var(--v2-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.045em;
-  text-transform: uppercase;
-  color: var(--v2-faded);
-  margin-bottom: 1.5rem;
-}
-
-.site-v2 .v2-changelog {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  counter-reset: v2log;
-  display: flex;
-  flex-direction: column;
-  gap: 1.2rem;
-  text-align: left;
-}
-
-.site-v2 .v2-changelog-entry {
-  counter-increment: v2log -1;
-  display: grid;
-  grid-template-columns: 2.5rem 1fr;
-  gap: 0.8rem;
-  align-items: baseline;
-}
-
-.site-v2 .v2-changelog-entry::before {
-  content: counter(v2log, decimal-leading-zero);
-  font-family: var(--v2-mono);
-  font-size: 0.72rem;
-  color: var(--v2-faded);
-}
-
-.site-v2 .v2-changelog-entry p {
-  font-family: var(--v2-sans);
-  font-size: clamp(0.95rem, 1vw, 1rem);
-  line-height: 1.55;
-  color: var(--v2-mid);
-  overflow-wrap: break-word;
-  word-break: break-word;
 }
 
 /* ─── client portal ─── */
@@ -2100,7 +2053,6 @@ body:has(.site-v2) {
   .site-v2 .v2-footer-links { font-size: 0.78rem; }
   .site-v2 .v2-section-title { font-size: 0.95rem; }
   .site-v2 .v2-section-kicker { font-size: 0.88rem; }
-  .site-v2 .v2-changelog-entry p { font-size: 0.9rem; }
   .site-v2 .v2-panel-portal {
     max-width: var(--v2-col);
   }

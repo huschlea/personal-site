@@ -21,7 +21,7 @@ const MURMUR_WORDS = [
   "enforce", "after", "prayer", "tender", "open", "named", "spoken", "north", "pull",
 ];
 
-export default function Site({ changelog }: { changelog: string[] }) {
+export default function Site() {
   const mountedRef = useRef(false);
 
   useEffect(() => {
@@ -34,7 +34,7 @@ export default function Site({ changelog }: { changelog: string[] }) {
 
     const feedPage = document.getElementById("feedPage")!;
     const articleIds = [
-      "bio", "prompting-people", "album-01_wip-unmixed", "resume", "promptlog",
+      "bio", "prompting-people", "album-01_wip-unmixed", "resume",
       "the-anti-expert", "the-leap", "you-already-know", "magic-is-earned", "themes",
       "dreams", "gig-posters", "a-house-is-not-a-home", "molecule", "prisms",
       "what-it-isnt", "shared-excitement",
@@ -198,14 +198,6 @@ export default function Site({ changelog }: { changelog: string[] }) {
         if (current !== id) return;
         feedPage.classList.add("hidden");
         unlockPanel(feedPage);
-        if (id === "promptlog") {
-          const content = document.getElementById("promptlogContent");
-          const el = document.getElementById("promptlogWordCount");
-          if (content && el) {
-            const words = content.textContent!.trim().split(/\s+/).filter((w) => w.length > 0).length;
-            el.textContent = words.toLocaleString();
-          }
-        }
       }, TRANSITION_MS);
     }
 
@@ -333,14 +325,6 @@ export default function Site({ changelog }: { changelog: string[] }) {
         current = id;
         preloadArticleImages(id);
         if (id === "themes") initMurmur();
-        if (id === "promptlog") {
-          const content = document.getElementById("promptlogContent");
-          const el = document.getElementById("promptlogWordCount");
-          if (content && el) {
-            const words = content.textContent!.trim().split(/\s+/).filter((w) => w.length > 0).length;
-            el.textContent = words.toLocaleString();
-          }
-        }
       }
     }
 
@@ -542,9 +526,6 @@ export default function Site({ changelog }: { changelog: string[] }) {
               <div className="feed-row"><span className="feed-title">Dreams</span></div>
             </li>
 
-            <li className="feed-item thought" data-open="promptlog">
-              <div className="feed-row"><span className="feed-title">Promptlog</span></div>
-            </li>
           </ul>
         </main>
 
@@ -780,20 +761,6 @@ export default function Site({ changelog }: { changelog: string[] }) {
               <li>whatever the story needs</li>
             </ul>
           </div>
-        </div>
-      </div>
-
-      {/* ─── PROMPTLOG ─── */}
-      <div className="article" id="promptlog">
-        <div className="article-nav"><button className="back-btn" data-close><span>Back</span></button></div>
-        <div className="article-body">
-          <h1 className="article-title">Promptlog</h1>
-          <p className="promptlog-meta"><span id="promptlogWordCount">—</span> words</p>
-          <ol className="promptlog-list" id="promptlogContent">
-            {changelog.map((entry, i) => (
-              <li key={i} className="promptlog-entry"><p>{entry}</p></li>
-            ))}
-          </ol>
         </div>
       </div>
 
